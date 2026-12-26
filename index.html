@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>SAATHI AI</title>
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#eef3ff;background:#0b1220}
@@ -12,7 +19,8 @@ main{max-width:760px;margin:auto;padding:18px}.card{background:#121e32;border:1p
 button,textarea,input{font:inherit;border-radius:10px;border:1px solid #344965;padding:11px;background:#0c1728;color:#eef3ff}
 button{background:#2563eb;border:0;font-weight:650;cursor:pointer}textarea{width:100%;min-height:85px}input{width:100%}.row{display:flex;gap:9px;flex-wrap:wrap}.row button{flex:1}
 #answer{white-space:pre-wrap;line-height:1.5;color:#d9e5f8;min-height:36px}.muted{color:#aebbd0;font-size:14px}
-</style></head>
+</style>
+</head>
 <body>
 <header><h1>🤝 SAATHI AI</h1><p>Your all-in-one assistant · English & Nepali</p></header>
 <main>
@@ -28,5 +36,7 @@ function setLang(v){lang=v;document.getElementById('chatTitle').textContent=v===
 function ask(){const q=document.getElementById('question').value.trim();if(!q)return;document.getElementById('answer').textContent=lang==='np'?'नमस्ते! म अहिले डेमो मोडमा छु। वास्तविक AI जोड्न सुरक्षित AI सेवा आवश्यक छ।':'Hello! I am currently in demo mode. A secure AI service needs to be connected for real answers.';}
 function saveNote(){const n=document.getElementById('note').value.trim();if(!n)return;localStorage.setItem('saathi-note',n);document.getElementById('saved').textContent='Saved on this device: '+n;}
 const old=localStorage.getItem('saathi-note');if(old){document.getElementById('note').value=old;document.getElementById('saved').textContent='Saved on this device: '+old;}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script></body></html>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.error('Service worker registration failed:',err)));}
+</script>
+</body>
+</html>
