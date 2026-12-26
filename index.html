@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.json">
+<title>SAATHI AI</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#eef3ff;background:#0b1220}
+*{box-sizing:border-box}body{margin:0}header{padding:22px 18px;background:#121e32;border-bottom:1px solid #263650}
+h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#aebbd0}
+main{max-width:760px;margin:auto;padding:18px}.card{background:#121e32;border:1px solid #263650;border-radius:16px;padding:16px;margin:14px 0}
+button,textarea,input{font:inherit;border-radius:10px;border:1px solid #344965;padding:11px;background:#0c1728;color:#eef3ff}
+button{background:#2563eb;border:0;font-weight:650;cursor:pointer}textarea{width:100%;min-height:85px}input{width:100%}.row{display:flex;gap:9px;flex-wrap:wrap}.row button{flex:1}
+#answer{white-space:pre-wrap;line-height:1.5;color:#d9e5f8;min-height:36px}.muted{color:#aebbd0;font-size:14px}
+</style></head>
+<body>
+<header><h1>🤝 SAATHI AI</h1><p>Your all-in-one assistant · English & Nepali</p></header>
+<main>
+<div class="card"><h2>Welcome, Saathi!</h2><p class="muted">This is your first mobile-friendly prototype. The chat currently runs in demo mode; a real AI service has not been connected yet.</p>
+<div class="row"><button onclick="setLang('en')">English</button><button onclick="setLang('np')">नेपाली</button></div></div>
+<div class="card"><h2 id="chatTitle">Ask SAATHI</h2><textarea id="question" placeholder="Type your question here..."></textarea><p><button onclick="ask()">Send</button></p><div id="answer" aria-live="polite"></div></div>
+<div class="card"><h2>My Notes</h2><textarea id="note" placeholder="Write a note..."></textarea><p><button onclick="saveNote()">Save note</button></p><div id="saved" class="muted"></div></div>
+<div class="card"><h2>Next development steps</h2><ul><li>Connect a real AI model through a secure backend.</li><li>Add voice input and speech output.</li><li>Add optional Android phone actions with clear permissions and confirmation.</li></ul><p class="muted">Never put an API key in this website's code or a public GitHub repository.</p></div>
+</main>
+<script>
+let lang='en';
+function setLang(v){lang=v;document.getElementById('chatTitle').textContent=v==='np'?'SAATHI लाई सोध्नुहोस्':'Ask SAATHI';}
+function ask(){const q=document.getElementById('question').value.trim();if(!q)return;document.getElementById('answer').textContent=lang==='np'?'नमस्ते! म अहिले डेमो मोडमा छु। वास्तविक AI जोड्न सुरक्षित AI सेवा आवश्यक छ।':'Hello! I am currently in demo mode. A secure AI service needs to be connected for real answers.';}
+function saveNote(){const n=document.getElementById('note').value.trim();if(!n)return;localStorage.setItem('saathi-note',n);document.getElementById('saved').textContent='Saved on this device: '+n;}
+const old=localStorage.getItem('saathi-note');if(old){document.getElementById('note').value=old;document.getElementById('saved').textContent='Saved on this device: '+old;}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
