@@ -38,5 +38,23 @@ function saveNote(){const n=document.getElementById('note').value.trim();if(!n)r
 const old=localStorage.getItem('saathi-note');if(old){document.getElementById('note').value=old;document.getElementById('saved').textContent='Saved on this device: '+old;}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.error('Service worker registration failed:',err)));}
 </script>
+<div style="position:sticky;bottom:0;padding:12px 16px;background:#0b1220">
+<button id="installBtn" type="button" style="width:100%;padding:16px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:#2563eb;color:#fff">Install app</button>
+<p id="installHelp" role="status" style="margin:8px 0 0;color:#cbd5e1;text-align:center"></p>
+</div>
+<script>
+(() => {
+  const btn = document.getElementById('installBtn'), help = document.getElementById('installHelp');
+  let ask = null;
+  if (matchMedia('(display-mode: standalone)').matches) btn.parentElement.hidden = true;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; help.textContent = 'Ready. Tap Install app.'; });
+  addEventListener('appinstalled', () => { btn.hidden = true; help.textContent = 'Installed. Look for SAATHI on your phone.'; });
+  btn.addEventListener('click', async () => {
+    if (!ask) { help.textContent = 'Not ready. It may be installed already: check your app list. If not, open this link in Chrome, wait 30 seconds and tap again.'; return; }
+    const p = ask; ask = null; help.textContent = '';
+    await p.prompt();
+  });
+})();
+</script>
 </body>
 </html>
