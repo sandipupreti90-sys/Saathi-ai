@@ -55,6 +55,23 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
     await p.prompt();
   });
 })();
+</script><script>
+async function ask(){
+  const q = document.getElementById('question').value.trim();
+  const out = document.getElementById('answer');
+  if (!q) return;
+  out.textContent = 'Thinking...';
+  try {
+    const r = await fetch('https://saathi.sandipupreti90.workers.dev', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question: q})
+    });
+    out.textContent = (await r.json()).answer;
+  } catch (e) {
+    out.textContent = 'Could not connect. Try again.';
+  }
+}
 </script>
 </body>
 </html>
