@@ -2,76 +2,81 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="theme-color" content="#101827">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
 <title>SAATHI AI</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#eef3ff;background:#0b1220}
-*{box-sizing:border-box}body{margin:0}header{padding:22px 18px;background:#121e32;border-bottom:1px solid #263650}
-h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#aebbd0}
-main{max-width:760px;margin:auto;padding:18px}.card{background:#121e32;border:1px solid #263650;border-radius:16px;padding:16px;margin:14px 0}
-button,textarea,input{font:inherit;border-radius:10px;border:1px solid #344965;padding:11px;background:#0c1728;color:#eef3ff}
-button{background:#2563eb;border:0;font-weight:650;cursor:pointer}textarea{width:100%;min-height:85px}input{width:100%}.row{display:flex;gap:9px;flex-wrap:wrap}.row button{flex:1}
-#answer{white-space:pre-wrap;line-height:1.5;color:#d9e5f8;min-height:36px}.muted{color:#aebbd0;font-size:14px}
+:root{color-scheme:light dark;--bg:#fff;--fg:#14213a;--soft:#eef2fb;--a:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#eef3ff;--soft:#18253d}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:100%;max-width:720px;margin:0 auto;padding:12px 16px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+main{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+#hello{margin:auto;text-align:center;font-size:24px}
+.me,.ai{white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;max-width:85%;background:var(--soft);padding:10px 16px;border-radius:20px}
+button{font:inherit;border:0;border-radius:99px;cursor:pointer}
+#new{background:var(--soft);color:var(--fg);padding:6px 14px}
+.bar{display:flex;align-items:flex-end;gap:8px;background:var(--soft);border-radius:26px;padding:6px 6px 6px 18px}
+textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;color:inherit;font:inherit;padding:8px 0;max-height:130px}
+#send{background:var(--a);color:#fff;width:42px;height:42px;font-size:22px}
+#send:disabled{opacity:.4}
+small{display:block;text-align:center;opacity:.6;margin-top:6px;font-size:12px}
 </style>
 </head>
 <body>
-<header><h1>🤝 SAATHI AI</h1><p>Your all-in-one assistant · English & Nepali</p></header>
-<main>
-<div class="card"><h2>Welcome, Saathi!</h2><p class="muted">This is your first mobile-friendly prototype. The chat currently runs in demo mode; a real AI service has not been connected yet.</p>
-<div class="row"><button onclick="setLang('en')">English</button><button onclick="setLang('np')">नेपाली</button></div></div>
-<div class="card"><h2 id="chatTitle">Ask SAATHI</h2><textarea id="question" placeholder="Type your question here..."></textarea><p><button onclick="ask()">Send</button></p><div id="answer" aria-live="polite"></div></div>
-<div class="card"><h2>My Notes</h2><textarea id="note" placeholder="Write a note..."></textarea><p><button onclick="saveNote()">Save note</button></p><div id="saved" class="muted"></div></div>
-<div class="card"><h2>Next development steps</h2><ul><li>Connect a real AI model through a secure backend.</li><li>Add voice input and speech output.</li><li>Add optional Android phone actions with clear permissions and confirmation.</li></ul><p class="muted">Never put an API key in this website's code or a public GitHub repository.</p></div>
-</main>
+<header>SAATHI AI <button id="new">New chat</button></header>
+<main id="chat"><div id="hello">Namaste! How can I help?</div></main>
+<footer>
+  <div class="bar">
+    <textarea id="q" rows="1" placeholder="Ask Saathi" aria-label="Your message"></textarea>
+    <button id="send" aria-label="Send">↑</button>
+  </div>
+  <small>Saathi can make mistakes. Don’t share private details.</small>
+</footer>
 <script>
-let lang='en';
-function setLang(v){lang=v;document.getElementById('chatTitle').textContent=v==='np'?'SAATHI लाई सोध्नुहोस्':'Ask SAATHI';}
-function ask(){const q=document.getElementById('question').value.trim();if(!q)return;document.getElementById('answer').textContent=lang==='np'?'नमस्ते! म अहिले डेमो मोडमा छु। वास्तविक AI जोड्न सुरक्षित AI सेवा आवश्यक छ।':'Hello! I am currently in demo mode. A secure AI service needs to be connected for real answers.';}
-function saveNote(){const n=document.getElementById('note').value.trim();if(!n)return;localStorage.setItem('saathi-note',n);document.getElementById('saved').textContent='Saved on this device: '+n;}
-const old=localStorage.getItem('saathi-note');if(old){document.getElementById('note').value=old;document.getElementById('saved').textContent='Saved on this device: '+old;}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.error('Service worker registration failed:',err)));}
-</script>
-<div style="position:sticky;bottom:0;padding:12px 16px;background:#0b1220">
-<button id="installBtn" type="button" style="width:100%;padding:16px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:#2563eb;color:#fff">Install app</button>
-<p id="installHelp" role="status" style="margin:8px 0 0;color:#cbd5e1;text-align:center"></p>
-</div>
-<script>
-(() => {
-  const btn = document.getElementById('installBtn'), help = document.getElementById('installHelp');
-  let ask = null;
-  if (matchMedia('(display-mode: standalone)').matches) btn.parentElement.hidden = true;
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; help.textContent = 'Ready. Tap Install app.'; });
-  addEventListener('appinstalled', () => { btn.hidden = true; help.textContent = 'Installed. Look for SAATHI on your phone.'; });
-  btn.addEventListener('click', async () => {
-    if (!ask) { help.textContent = 'Not ready. It may be installed already: check your app list. If not, open this link in Chrome, wait 30 seconds and tap again.'; return; }
-    const p = ask; ask = null; help.textContent = '';
-    await p.prompt();
-  });
-})();
-</script><script>
-async function ask(){
-  const q = document.getElementById('question').value.trim();
-  const out = document.getElementById('answer');
-  if (!q) return;
-  out.textContent = 'Thinking...';
+const chat = document.getElementById('chat'), q = document.getElementById('q'), send = document.getElementById('send');
+
+function add(type, text) {
+  document.getElementById('hello')?.remove();
+  const d = document.createElement('div');
+  d.className = type;
+  d.textContent = text;
+  chat.append(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+
+async function ask() {
+  const text = q.value.trim();
+  if (!text || send.disabled) return;
+  add('me', text);
+  q.value = '';
+  q.style.height = 'auto';
+  send.disabled = true;
+  const out = add('ai', 'Thinking…');
   try {
     const r = await fetch('https://saathi.sandipupreti90.workers.dev', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({question: q})
+      body: JSON.stringify({question: text}),
+      signal: AbortSignal.timeout(45000)
     });
-    out.textContent = (await r.json()).answer;
+    out.textContent = (await r.json()).answer.replace(/\*\*/g, '');
   } catch (e) {
-    out.textContent = 'Could not connect. Try again.';
+    out.textContent = 'Could not get an answer. Please send it again.';
   }
+  send.disabled = false;
 }
+
+send.onclick = ask;
+q.oninput = () => { q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px'; };
+document.getElementById('new').onclick = () => location.reload();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 </script>
 </body>
 </html>
